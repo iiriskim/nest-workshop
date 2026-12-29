@@ -4,7 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Nest_Workshop</title>
+
+  <!-- 나눔명조 폰트 -->
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -15,7 +19,7 @@
       margin: 0;
       padding: 30px 0 100px;
       background-color: #FEE700;
-      font-family: "Apple SD Gothic Neo", sans-serif;
+      font-family: 'Nanum Myeongjo', serif;
     }
 
     /* 전체 콘텐츠 영역 */
@@ -34,6 +38,8 @@
       padding: 40px;
       position: relative;
       margin-top: -20px;
+      font-family: 'Nanum Myeongjo', serif;
+      color: #F08460;
     }
 
     /* 첫 번째 박스 */
@@ -52,24 +58,52 @@
       margin-right: 3%;
     }
 
-    /* 박스 안의 텍스트 */
+    /* 제목 */
+    .card h2 {
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.6;
+      margin: 0 0 30px;
+      color: #F08460;
+    }
+
+    /* 소제목 */
+    .card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.6;
+      margin: 35px 0 20px;
+      color: #F08460;
+    }
+
+    /* 본문 텍스트 */
     .card p {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 2;
+      color: #F08460;
       margin: 0 0 20px;
-      color: #696A6B;
-      font-size: 16px;
-      line-height: 1.7;
       word-break: keep-all;
     }
 
-    /* 박스 안의 이미지 */
+    /* 워크숍 기본 정보 */
+    .workshop-info {
+      margin-bottom: 30px;
+    }
+
+    .workshop-info p {
+      margin-bottom: 5px;
+    }
+
+    /* 이미지 */
     .card img {
       display: block;
       width: 100%;
       height: auto;
-      margin: 0 0 20px;
+      margin-bottom: 20px;
     }
 
-    /* 마지막 콘텐츠의 불필요한 여백 제거 */
+    /* 마지막 요소 여백 제거 */
     .card > :last-child {
       margin-bottom: 0;
     }
@@ -92,6 +126,18 @@
       .right {
         margin-right: 3%;
       }
+
+      .card h2 {
+        font-size: 20px;
+      }
+
+      .card h3 {
+        font-size: 16px;
+      }
+
+      .card p {
+        font-size: 13px;
+      }
     }
   </style>
 </head>
@@ -102,33 +148,79 @@
 
     <!-- 01. 왼쪽 텍스트 -->
     <section class="card left">
+
       <p>
-        첫 번째 텍스트를 입력하는 공간입니다.
+        1st TEXT.
       </p>
+
     </section>
+
 
     <!-- 02. 오른쪽 이미지 -->
     <section class="card right">
+
       <img src="이미지주소1" alt="이미지 설명">
+
     </section>
 
-    <!-- 03. 왼쪽 텍스트 -->
+
+    <!-- 03. 왼쪽 워크숍 소개 -->
     <section class="card left">
+
+      <h2>&lt;나의 둥지 만들기&gt; 워크숍</h2>
+
+      <div class="workshop-info">
+
+        <p>➢ 일시 | 2026년 9월 20일(일), 13:00-15:00</p>
+
+        <p>➢ 장소 | 정약용도서관 3층 세미나실</p>
+
+        <p>➢ 주최 | &lt;누가 내 머리에 둥지를 틀었어?&gt; 팀</p>
+
+        <p>➢ 모집대상 | 창작 워크숍에 관심 있는 누구나</p>
+
+        <p>➢ 참가비용 | 무료</p>
+
+      </div>
+
+      <h3>🪺 프로그램 안내</h3>
+
       <p>
-        두 번째 텍스트를 입력하는 공간입니다.
+        웹-위치 프로젝트 《누가 내 머리에 둥지를 틀었어?》는
+        7명의 작가들이 웹을 매개이자 재료로 각자의 위치를 탐구하는
+        온라인 창작 프로젝트입니다. 7명의 작가들은 ‘둥지’로 비유되는
+        자신만의 온라인 홈페이지를 제작하고 웹(web) 환경에서 창작의
+        영감과 근원을 찾아 기록하였습니다. 7개의 온라인 둥지는 웹을 통해
+        서로 연결되며 새로운 창작의 시작점이 되기도 합니다.
       </p>
+
+      <p>
+        본 공개 워크숍에서는 이러한 웹의 연결이 오프라인 공간에서의
+        연결로 이어지기를 바라며, 프로젝트의 결과물과 청년 작가들의
+        작업을 발표하고 그 경험을 시민 참여자들과 공유하는 시간을 가집니다.
+        작업 발표 후에는 ‘나의 둥지 만들기’ 활동을 통해 창작의 과정을
+        직접 종이 위에 시각화 해보았으며, 활동 결과는 또 다른 둥지의
+        일부분으로 새겨집니다.
+      </p>
+
     </section>
+
 
     <!-- 04. 오른쪽 이미지 -->
     <section class="card right">
+
       <img src="이미지주소2" alt="이미지 설명">
+
     </section>
+
 
     <!-- 05. 왼쪽 텍스트 -->
     <section class="card left">
+
       <p>
-        세 번째 텍스트를 입력하는 공간입니다.
+        3rd TEXT.
       </p>
+
     </section>
 
   </main>
