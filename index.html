@@ -4,39 +4,134 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
-
   <title>Nest_Workshop</title>
 
   <style>
     * {
-      margin: 0;
-      padding: 0;
       box-sizing: border-box;
     }
 
     body {
-      background-color: #ffffff;
-      font-family: "Nanum Myeongjo", serif;
-      font-weight: 400;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
+      margin: 0;
+      padding: 30px 0 100px;
+      background-color: #FEE700;
+      font-family: "Apple SD Gothic Neo", sans-serif;
     }
 
-    h1 {
-      color: #f08460;
-      font-size: 32px;
-      font-weight: 400;
+    /* 전체 콘텐츠 영역 */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* 공통 흰색 박스 */
+    .card {
+      width: 70%;
+      background-color: #FFFFFF;
+      border: 2px solid #F08460;
+      border-radius: 20px;
+      padding: 40px;
+      position: relative;
+      margin-top: -20px;
+    }
+
+    /* 첫 번째 박스 */
+    .card:first-child {
+      margin-top: 0;
+    }
+
+    /* 좌우 위치 */
+    .left {
+      margin-left: 7%;
+      margin-right: auto;
+    }
+
+    .right {
+      margin-left: auto;
+      margin-right: 3%;
+    }
+
+    /* 박스 안의 텍스트 */
+    .card p {
+      margin: 0 0 20px;
+      color: #696A6B;
+      font-size: 16px;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    /* 박스 안의 이미지 */
+    .card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 0 20px;
+    }
+
+    /* 마지막 콘텐츠의 불필요한 여백 제거 */
+    .card > :last-child {
+      margin-bottom: 0;
+    }
+
+    /* 모바일 화면 */
+    @media (max-width: 600px) {
+      body {
+        padding-top: 20px;
+      }
+
+      .card {
+        width: 78%;
+        padding: 30px;
+      }
+
+      .left {
+        margin-left: 5%;
+      }
+
+      .right {
+        margin-right: 3%;
+      }
     }
   </style>
 </head>
 
 <body>
-  <h1>TEST_workshop review</h1>
+
+  <main class="container">
+
+    <!-- 01. 왼쪽 텍스트 -->
+    <section class="card left">
+      <p>
+        첫 번째 텍스트를 입력하는 공간입니다.
+      </p>
+    </section>
+
+    <!-- 02. 오른쪽 이미지 -->
+    <section class="card right">
+      <img src="이미지주소1" alt="이미지 설명">
+    </section>
+
+    <!-- 03. 왼쪽 텍스트 -->
+    <section class="card left">
+      <p>
+        두 번째 텍스트를 입력하는 공간입니다.
+      </p>
+    </section>
+
+    <!-- 04. 오른쪽 이미지 -->
+    <section class="card right">
+      <img src="이미지주소2" alt="이미지 설명">
+    </section>
+
+    <!-- 05. 왼쪽 텍스트 -->
+    <section class="card left">
+      <p>
+        세 번째 텍스트를 입력하는 공간입니다.
+      </p>
+    </section>
+
+  </main>
+
 </body>
 </html>
