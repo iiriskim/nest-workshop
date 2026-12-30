@@ -189,7 +189,7 @@
       margin-bottom: 15px;
     }
 
-    /* 06. 랜덤 단어 좌표 박스 */
+    /* 06. 랜덤 단어 및 사진 좌표 박스 */
 
     .word-card {
       padding: 40px;
@@ -199,6 +199,7 @@
       position: relative;
       width: 100%;
       height: 300px;
+      overflow: hidden;
     }
 
     /* X축 */
@@ -211,6 +212,7 @@
       top: 50%;
       left: 10%;
       transform: translateY(-50%);
+      z-index: 1;
     }
 
     /* Y축 */
@@ -223,6 +225,30 @@
       left: 50%;
       top: 10%;
       transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    /* 랜덤 사진 배치 영역 */
+
+    #random-photos {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* 랜덤 사진 */
+
+    .random-photo {
+      position: absolute;
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100px;
+      max-height: 100px;
+      object-fit: contain;
     }
 
     /* 축의 네 끝에 배치되는 단어 */
@@ -234,6 +260,7 @@
       font-weight: 800;
       line-height: 1.5;
       white-space: nowrap;
+      z-index: 3;
     }
 
     .axis-word.left {
@@ -301,7 +328,7 @@
         font-size: 13px;
       }
 
-      /* 모바일 사진: 겹침 없이 수직 정렬 */
+      /* 모바일 사진: 수직 정렬 */
 
       .image-card {
         display: flex;
@@ -339,8 +366,6 @@
         gap: 12px;
       }
 
-      /* 이미지: 항상 작가 이름 위쪽 */
-
       .artist-item > a,
       .artist-item > .artist-image {
         order: 1;
@@ -355,8 +380,6 @@
         object-fit: contain;
       }
 
-      /* 텍스트: 이미지 아래쪽 */
-
       .artist-text {
         order: 2;
         width: 100%;
@@ -367,7 +390,7 @@
         margin-bottom: 10px;
       }
 
-      /* 모바일 랜덤 단어 좌표 박스 */
+      /* 모바일 랜덤 좌표 박스 */
 
       .word-card {
         padding: 30px;
@@ -380,6 +403,7 @@
       .axis-word {
         font-size: 13px;
       }
+
     }
 
   </style>
@@ -631,7 +655,7 @@
     </div>
 
 
-    <!-- 06. 오른쪽 랜덤 단어 좌표 -->
+    <!-- 06. 오른쪽 랜덤 단어 및 사진 좌표 -->
 
     <div class="card right word-card">
 
@@ -641,6 +665,10 @@
 
         <div class="word-axis-x"></div>
         <div class="word-axis-y"></div>
+
+        <!-- 랜덤 사진이 표시되는 영역 -->
+
+        <div id="random-photos"></div>
 
         <!-- 네 방향의 랜덤 단어 -->
 
@@ -657,9 +685,11 @@
   </div>
 
 
-  <!-- 랜덤 단어 생성 스크립트 -->
+  <!-- 랜덤 단어 및 사진 생성 스크립트 -->
 
   <script>
+
+    /* 단어 목록 */
 
     const words = [
       "바닥", "단어", "주변", "상태", "회화", "조각", "드로잉",
@@ -687,35 +717,130 @@
       "온라인", "퍼포먼스", "영상", "글", "관점"
     ];
 
-    // 단어 중복 제거
 
-    const uniqueWords = [...new Set(words)];
-
-    // Fisher-Yates 방식으로 무작위 섞기
+    /* Fisher-Yates 무작위 섞기 함수 */
 
     function shuffle(array) {
+
       const result = [...array];
 
       for (let i = result.length - 1; i > 0; i--) {
+
         const j = Math.floor(Math.random() * (i + 1));
 
         [result[i], result[j]] = [result[j], result[i]];
+
       }
 
       return result;
+
     }
 
-    // 무작위로 네 단어 선택
+
+    /* 랜덤 단어 선택 */
+
+    const uniqueWords = [...new Set(words)];
 
     const shuffledWords = shuffle(uniqueWords);
+
     const selectedWords = shuffledWords.slice(0, 4);
 
-    // 각 방향에 단어 배치
+
+    /* 각 방향에 단어 배치 */
 
     document.getElementById("word-left").textContent = selectedWords[0];
+
     document.getElementById("word-right").textContent = selectedWords[1];
+
     document.getElementById("word-top").textContent = selectedWords[2];
+
     document.getElementById("word-bottom").textContent = selectedWords[3];
+
+
+    /* 랜덤 사진 생성 */
+
+    const photoContainer = document.getElementById("random-photos");
+
+
+    /* 1부터 29까지 사진 번호 생성 */
+
+    const photoNumbers = Array.from(
+      { length: 29 },
+      (_, i) => i + 1
+    );
+
+
+    /* 사진 번호 무작위 섞기 */
+
+    const shuffledPhotos = shuffle(photoNumbers);
+
+
+    /* 서로 다른 사진 3개 선택 */
+
+    const selectedPhotos = shuffledPhotos.slice(0, 3);
+
+
+    /* 선택한 사진 표시 */
+
+    selectedPhotos.forEach((number) => {
+
+      const photo = document.createElement("img");
+
+      photo.src = `/images/np-${number}.jpeg`;
+
+      photo.alt = `랜덤 이미지 ${number}`;
+
+      photo.classList.add("random-photo");
+
+
+      /* 사진 로딩 후 실제 크기를 기준으로 위치 계산 */
+
+      photo.onload = function () {
+
+        const containerWidth = photoContainer.clientWidth;
+
+        const containerHeight = photoContainer.clientHeight;
+
+        const photoWidth = photo.getBoundingClientRect().width;
+
+        const photoHeight = photo.getBoundingClientRect().height;
+
+
+        /* 사진이 박스 밖으로 나가지 않도록 좌표 제한 */
+
+        const maxX = Math.max(0, containerWidth - photoWidth);
+
+        const maxY = Math.max(0, containerHeight - photoHeight);
+
+
+        /* 랜덤 위치 */
+
+        const randomX = Math.random() * maxX;
+
+        const randomY = Math.random() * maxY;
+
+
+        /* 사진 위치 적용 */
+
+        photo.style.left = `${randomX}px`;
+
+        photo.style.top = `${randomY}px`;
+
+      };
+
+
+      /* 이미지 파일을 찾지 못했을 때 콘솔에 오류 표시 */
+
+      photo.onerror = function () {
+
+        console.error(`이미지를 불러오지 못했습니다: np-${number}.jpeg`);
+
+      };
+
+
+      photoContainer.appendChild(photo);
+
+    });
 
   </script>
 
