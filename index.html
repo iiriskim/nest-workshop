@@ -242,14 +242,16 @@
     /* 랜덤 사진 */
 
     .random-photo {
-      position: absolute;
-      display: block;
-      width: auto;
-      height: auto;
-      max-width: 100px;
-      max-height: 100px;
-      object-fit: contain;
-    }
+  position: absolute;
+  display: block;
+  width: auto;
+  height: auto;
+  min-width: 150px;
+  min-height: 150px;
+  max-width: 200px;
+  max-height: 200px;
+  object-fit: contain;
+}
 
     /* 축의 네 끝에 배치되는 단어 */
 
@@ -392,17 +394,26 @@
 
       /* 모바일 랜덤 좌표 박스 */
 
-      .word-card {
-        padding: 30px;
-      }
+.word-card {
+  padding: 30px;
+}
 
-      .word-coordinate {
-        height: 240px;
-      }
+.word-coordinate {
+  height: 240px;
+}
 
-      .axis-word {
-        font-size: 13px;
-      }
+.axis-word {
+  font-size: 13px;
+}
+
+.word-caption {
+  margin-top: 15px;
+  font-family: "Nanum Myeongjo", serif;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #969696;
+  text-align: right;
+}
 
     }
 
@@ -655,34 +666,23 @@
     </div>
 
 
-    <!-- 06. 오른쪽 랜덤 단어 및 사진 좌표 -->
+    <!-- 06. 랜덤 좌표 박스 -->
+<div class="card right word-card">
+  <div class="word-coordinate">
+    <div class="word-axis-x"></div>
+    <div class="word-axis-y"></div>
+    <div id="random-photos"></div>
 
-    <div class="card right word-card">
-
-      <div class="word-coordinate">
-
-        <!-- X축과 Y축 -->
-
-        <div class="word-axis-x"></div>
-        <div class="word-axis-y"></div>
-
-        <!-- 랜덤 사진이 표시되는 영역 -->
-
-        <div id="random-photos"></div>
-
-        <!-- 네 방향의 랜덤 단어 -->
-
-        <span class="axis-word left" id="word-left"></span>
-        <span class="axis-word right" id="word-right"></span>
-        <span class="axis-word top" id="word-top"></span>
-        <span class="axis-word bottom" id="word-bottom"></span>
-
-      </div>
-
-    </div>
-
-
+    <span class="axis-word left" id="word-left"></span>
+    <span class="axis-word right" id="word-right"></span>
+    <span class="axis-word top" id="word-top"></span>
+    <span class="axis-word bottom" id="word-bottom"></span>
   </div>
+
+  <p class="word-caption">
+    *워크숍 참여자들이 발견한 둥지 조각들이 무작위로 나타납니다
+  </p>
+</div>
 
 
   <!-- 랜덤 단어 및 사진 생성 스크립트 -->
