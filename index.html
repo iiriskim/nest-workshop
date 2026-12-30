@@ -26,14 +26,18 @@
       padding-bottom: 60px;
     }
 
+    /* 전체 컨테이너 */
+
     .container {
       width: 100%;
-      max-width: 900px;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
+    /* 기본 박스 */
+
     .card {
-      width: 70%;
+      width: 86%;
       background-color: #FFFFFF;
       border: 2px solid #F08460;
       border-radius: 20px;
@@ -64,6 +68,8 @@
       margin-bottom: 0;
     }
 
+    /* 제목 */
+
     h2 {
       font-size: 23px;
       font-weight: 800;
@@ -79,10 +85,14 @@
       margin-bottom: 20px;
     }
 
+    /* 워크숍 기본 정보 */
+
     .workshop-info p {
       margin-bottom: 0;
       line-height: 1.6;
     }
+
+    /* 타임테이블 */
 
     .timetable p {
       font-size: 14px;
@@ -97,48 +107,61 @@
       line-height: 1.9;
     }
 
-    /* 두 번째 박스의 사진 구성 */
+    /* 사진 박스: 데스크탑 2열 2행 */
 
     .image-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      justify-items: center;
+      column-gap: 12px;
+      row-gap: 0;
+      padding: 40px;
+      overflow: visible;
     }
 
     .workshop-image {
       display: block;
-      width: 70%;
+      width: 90%;
       height: auto;
-      margin-bottom: 0;
+      margin: 0;
+      position: relative;
     }
 
-    /* PC: 사진이 조금씩 겹치는 구성 */
+    /* 첫 번째 사진 */
 
     .image-1 {
-      align-self: flex-start;
-      margin-left: 5%;
-      margin-bottom: -20px;
-      z-index: 1;
-    }
-
-    .image-2 {
-      align-self: flex-end;
-      margin-right: 5%;
-      margin-bottom: -20px;
+      grid-column: 1;
+      grid-row: 1;
+      transform: translate(8px, 15px);
       z-index: 2;
     }
 
-    .image-3 {
-      align-self: flex-start;
-      margin-left: 10%;
-      margin-bottom: -20px;
+    /* 두 번째 사진 */
+
+    .image-2 {
+      grid-column: 2;
+      grid-row: 1;
+      transform: translate(-8px, -5px);
       z-index: 3;
     }
 
-    .image-4 {
-      align-self: flex-end;
-      margin-right: 5%;
+    /* 세 번째 사진 */
+
+    .image-3 {
+      grid-column: 1;
+      grid-row: 2;
+      transform: translate(15px, -25px);
       z-index: 4;
+    }
+
+    /* 네 번째 사진 */
+
+    .image-4 {
+      grid-column: 2;
+      grid-row: 2;
+      transform: translate(-12px, -45px);
+      z-index: 5;
     }
 
     /* 모바일 화면 */
@@ -147,6 +170,10 @@
 
       body {
         padding-top: 20px;
+      }
+
+      .container {
+        width: 100%;
       }
 
       .card {
@@ -178,13 +205,20 @@
         font-size: 13px;
       }
 
-      /* 모바일 사진은 겹치지 않고 수직 정렬 */
+      /* 모바일 사진: 겹침 없이 수직 정렬 */
+
+      .image-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        row-gap: 0;
+      }
 
       .workshop-image {
         width: 70%;
-        margin-left: 0;
-        margin-right: 0;
-        margin-bottom: 12px;
+        height: auto;
+        margin: 0 0 12px 0;
+        transform: none;
       }
 
       .image-1,
@@ -192,7 +226,7 @@
       .image-3,
       .image-4 {
         align-self: center;
-        margin-bottom: 12px;
+        margin: 0 0 12px 0;
       }
 
       .image-4 {
@@ -209,6 +243,7 @@
   <div class="container">
 
     <!-- 01. 왼쪽 텍스트 -->
+
     <div class="card left">
 
       <p>
@@ -220,21 +255,23 @@
     </div>
 
 
-    <!-- 02. 오른쪽 이미지 4장 -->
-<div class="card right image-card">
+    <!-- 02. 오른쪽 이미지 1~4 -->
 
-  <img src="/images/photo-01.jpg" alt="워크숍 사진 1" class="workshop-image image-1">
+    <div class="card right image-card">
 
-  <img src="/images/photo-02.jpg" alt="워크숍 사진 2" class="workshop-image image-2">
+      <img src="/images/photo-01.jpg" alt="워크숍 사진 1" class="workshop-image image-1">
 
-  <img src="/images/photo-03.jpg" alt="워크숍 사진 3" class="workshop-image image-3">
+      <img src="/images/photo-02.jpg" alt="워크숍 사진 2" class="workshop-image image-2">
 
-  <img src="/images/photo-04.jpg" alt="워크숍 사진 4" class="workshop-image image-4">
+      <img src="/images/photo-03.jpg" alt="워크숍 사진 3" class="workshop-image image-3">
 
-</div>
+      <img src="/images/photo-04.jpg" alt="워크숍 사진 4" class="workshop-image image-4">
+
+    </div>
 
 
     <!-- 03. 왼쪽 워크숍 소개 -->
+
     <div class="card left">
 
       <h2>&lt;나의 둥지 만들기&gt; 워크숍</h2>
@@ -294,21 +331,23 @@
     </div>
 
 
-    <!-- 04. 오른쪽 이미지 4장 -->
-<div class="card right image-card">
+    <!-- 04. 오른쪽 이미지 5~8 -->
 
-  <img src="/images/photo-05.jpg" alt="워크숍 사진 5" class="workshop-image image-1">
+    <div class="card right image-card">
 
-  <img src="/images/photo-06.jpg" alt="워크숍 사진 6" class="workshop-image image-2">
+      <img src="/images/photo-05.jpg" alt="워크숍 사진 5" class="workshop-image image-1">
 
-  <img src="/images/photo-07.jpg" alt="워크숍 사진 7" class="workshop-image image-3">
+      <img src="/images/photo-06.jpg" alt="워크숍 사진 6" class="workshop-image image-2">
 
-  <img src="/images/photo-08.jpg" alt="워크숍 사진 8" class="workshop-image image-4">
+      <img src="/images/photo-07.jpg" alt="워크숍 사진 7" class="workshop-image image-3">
 
-</div>
+      <img src="/images/photo-08.jpg" alt="워크숍 사진 8" class="workshop-image image-4">
+
+    </div>
 
 
     <!-- 05. 왼쪽 텍스트 -->
+
     <div class="card left">
 
       <p>3rd TEXT.</p>
