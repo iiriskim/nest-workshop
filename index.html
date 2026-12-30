@@ -5,90 +5,78 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Nest_Workshop</title>
-
-  <!-- 나눔명조 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <title>Nest_Workshop</title>
 
   <style>
     * {
+      margin: 0;
+      padding: 0;
       box-sizing: border-box;
     }
 
     body {
-      margin: 0;
-      padding: 30px 0 100px;
       background-color: #FEE700;
       font-family: 'Nanum Myeongjo', serif;
+      color: #F08460;
+      padding-top: 40px;
+      padding-bottom: 60px;
     }
 
-    /* 전체 콘텐츠 영역 */
     .container {
       width: 100%;
       max-width: 900px;
       margin: 0 auto;
     }
 
-    /* 공통 흰색 박스 */
     .card {
       width: 70%;
       background-color: #FFFFFF;
       border: 2px solid #F08460;
       border-radius: 20px;
       padding: 40px;
-      position: relative;
       margin-top: -20px;
-      font-family: 'Nanum Myeongjo', serif;
-      color: #F08460;
-    }
-
-    /* 첫 번째 박스 */
-    .card:first-child {
-      margin-top: 0;
-    }
-
-    /* 좌우 위치 */
-    .left {
-      margin-left: 7%;
-      margin-right: auto;
-    }
-
-    .right {
-      margin-left: auto;
-      margin-right: 3%;
-    }
-
-    /* 제목 */
-    .card h2 {
-      font-size: 23px;
-      font-weight: 800;
-      line-height: 1.6;
-      margin: 0 0 30px;
-      color: #F08460;
-    }
-
-    /* 소제목 */
-    .card h3 {
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.6;
-      margin: 35px 0 20px;
-      color: #F08460;
-    }
-
-    /* 본문 텍스트 */
-    .card p {
+      position: relative;
       font-size: 14px;
-      font-weight: 400;
       line-height: 2;
-      color: #F08460;
-      margin: 0 0 20px;
       word-break: keep-all;
     }
 
-    /* 워크숍 기본 정보 */
-    .workshop-info {
+    .card.left {
+      margin-left: 5%;
+      margin-right: auto;
+    }
+
+    .card.right {
+      margin-left: auto;
+      margin-right: 5%;
+    }
+
+    .card p {
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .card > :last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.6;
       margin-bottom: 30px;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.6;
+      margin-top: 35px;
+      margin-bottom: 20px;
     }
 
     .workshop-info p {
@@ -96,21 +84,67 @@
       line-height: 1.6;
     }
 
-    /* 이미지 */
-    .card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin-bottom: 20px;
+    .timetable p {
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 12px;
     }
 
-    /* 마지막 요소 여백 제거 */
-    .card > :last-child {
+    .timetable-description {
+      padding-left: 20px;
+      margin-top: -5px;
+      margin-bottom: 20px;
+      line-height: 1.9;
+    }
+
+    /* 두 번째 박스의 사진 구성 */
+
+    .image-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .workshop-image {
+      display: block;
+      width: 70%;
+      height: auto;
       margin-bottom: 0;
     }
 
+    /* PC: 사진이 조금씩 겹치는 구성 */
+
+    .image-1 {
+      align-self: flex-start;
+      margin-left: 5%;
+      margin-bottom: -20px;
+      z-index: 1;
+    }
+
+    .image-2 {
+      align-self: flex-end;
+      margin-right: 5%;
+      margin-bottom: -20px;
+      z-index: 2;
+    }
+
+    .image-3 {
+      align-self: flex-start;
+      margin-left: 10%;
+      margin-bottom: -20px;
+      z-index: 3;
+    }
+
+    .image-4 {
+      align-self: flex-end;
+      margin-right: 5%;
+      z-index: 4;
+    }
+
     /* 모바일 화면 */
+
     @media (max-width: 600px) {
+
       body {
         padding-top: 20px;
       }
@@ -120,173 +154,162 @@
         padding: 30px;
       }
 
-      .left {
+      .card.left {
         margin-left: 5%;
       }
 
-      .right {
+      .card.right {
         margin-right: 3%;
       }
 
-      .card h2 {
+      h2 {
         font-size: 20px;
       }
 
-      .card h3 {
+      h3 {
         font-size: 16px;
       }
 
       .card p {
         font-size: 13px;
       }
+
+      .timetable p {
+        font-size: 13px;
+      }
+
+      /* 모바일 사진은 겹치지 않고 수직 정렬 */
+
+      .workshop-image {
+        width: 70%;
+        margin-left: 0;
+        margin-right: 0;
+        margin-bottom: 12px;
+      }
+
+      .image-1,
+      .image-2,
+      .image-3,
+      .image-4 {
+        align-self: center;
+        margin-bottom: 12px;
+      }
+
+      .image-4 {
+        margin-bottom: 0;
+      }
+
     }
+
   </style>
 </head>
 
 <body>
 
-  <main class="container">
+  <div class="container">
 
     <!-- 01. 왼쪽 텍스트 -->
-    <section class="card left">
+    <div class="card left">
 
       <p>
-  2026년 9월 20일 남양주 정약용도서관에서 사전 모집한 시민 참여자 10명과 함께 공공 프로그램 《나의 둥지 만들기》 워크숍을 진행하였다. 프로젝트 소개와 함께 참여 작가가 자신의 작업과 활동을 직접 발표하는 시간을 마련하였으며, 홍보 포스터와 활동지의 제작 및 디자인은
-  <a href="https://nestonmyhead-soyikim.vercel.app/" target="_blank" rel="noopener noreferrer" style="color: #969696; text-decoration: underline;">김소이</a>가 담당하였다. 협력기획자
-  <span style="color: #969696;">김윤지</span>가 모더레이팅과 워크숍 진행을 담당하였다.
-</p>
+        2026년 9월 20일 남양주 정약용도서관에서 사전 모집한 시민 참여자 10명과 함께 공공 프로그램 《나의 둥지 만들기》 워크숍을 진행하였다. 프로젝트 소개와 함께 참여 작가가 자신의 작업과 활동을 직접 발표하는 시간을 마련하였으며, 홍보 포스터와 활동지의 제작 및 디자인은
+        <a href="https://nestonmyhead-soyikim.vercel.app/" target="_blank" rel="noopener noreferrer" style="color: #969696; text-decoration: none;">김소이</a>가 담당하였다. 협력기획자
+        <span style="color: #969696;">김윤지</span>가 워크숍 진행을 담당하였다.
+      </p>
 
-    </section>
+    </div>
 
 
-    <!-- 02. 오른쪽 이미지 -->
-    <section class="card right">
+    <!-- 02. 오른쪽 이미지 4장 -->
+    <div class="card right image-card">
 
-      <img src="이미지주소1" alt="이미지 설명">
+      <img src="사진주소1" alt="워크숍 사진 1" class="workshop-image image-1">
 
-    </section>
+      <img src="사진주소2" alt="워크숍 사진 2" class="workshop-image image-2">
+
+      <img src="사진주소3" alt="워크숍 사진 3" class="workshop-image image-3">
+
+      <img src="사진주소4" alt="워크숍 사진 4" class="workshop-image image-4">
+
+    </div>
 
 
     <!-- 03. 왼쪽 워크숍 소개 -->
-    <section class="card left">
+    <div class="card left">
 
       <h2>&lt;나의 둥지 만들기&gt; 워크숍</h2>
 
-      <!-- 워크숍 기본 정보 -->
       <div class="workshop-info">
-
-        <p>
-          ➢ 일시 | 2026년 9월 20일(일), 13:00-15:00
-        </p>
-
-        <p>
-          ➢ 장소 | 정약용도서관 3층 세미나실
-        </p>
-
-        <p>
-          ➢ 주최 | &lt;누가 내 머리에 둥지를 틀었어?&gt; 팀
-        </p>
-
-        <p>
-          ➢ 모집대상 | 창작 워크숍에 관심 있는 누구나
-        </p>
-
-        <p>
-          ➢ 참가비용 | 무료
-        </p>
-
+        <p>➢ 일시 | 2026년 9월 20일(일), 13:00-15:00</p>
+        <p>➢ 장소 | 정약용도서관 3층 세미나실</p>
+        <p>➢ 주최 | &lt;누가 내 머리에 둥지를 틀었어?&gt; 팀</p>
+        <p>➢ 모집대상 | 창작 워크숍에 관심 있는 누구나</p>
+        <p>➢ 참가비용 | 무료</p>
       </div>
 
       <h3>🪺 프로그램 안내</h3>
 
       <p>
-        웹-위치 프로젝트 《누가 내 머리에 둥지를 틀었어?》는
-        7명의 작가들이 웹을 매개이자 재료로 각자의 위치를 탐구하는
-        온라인 창작 프로젝트입니다. 7명의 작가들은 ‘둥지’로 비유되는
-        자신만의 온라인 홈페이지를 제작하고 웹(web) 환경에서 창작의
-        영감과 근원을 찾아 기록하였습니다. 7개의 온라인 둥지는 웹을 통해
-        서로 연결되며 새로운 창작의 시작점이 되기도 합니다.
+        웹-위치 프로젝트 《누가 내 머리에 둥지를 틀었어?》는 7명의 작가들이 웹을 매개이자 재료로 각자의 위치를 탐구하는 온라인 창작 프로젝트입니다. 7명의 작가들은 ‘둥지’로 비유되는 자신만의 온라인 홈페이지를 제작하고 웹(web) 환경에서 창작의 영감과 근원을 찾아 기록하였습니다. 7개의 온라인 둥지는 웹을 통해 서로 연결되며 새로운 창작의 시작점이 되기도 합니다.
       </p>
 
-      <p>
-        본 공개 워크숍에서는 이러한 웹의 연결이 오프라인 공간에서의
-        연결로 이어지기를 바라며, 프로젝트의 결과물과 청년 작가들의
-        작업을 발표하고 그 경험을 시민 참여자들과 공유하는 시간을 가집니다.
-        작업 발표 후에는 ‘나의 둥지 만들기’ 활동을 통해 창작의 과정을
-        직접 종이 위에 시각화 해보았으며, 활동 결과는 또 다른 둥지의
-        일부분으로 새겨집니다.
+      <p style="margin-top: 20px;">
+        본 공개 워크숍에서는 이러한 웹의 연결이 오프라인 공간에서의 연결로 이어지기를 바라며, 프로젝트의 결과물과 청년 작가들의 작업을 발표하고 그 경험을 시민 참여자들과 공유하는 시간을 가집니다. 작업 발표 후에는 ‘나의 둥지 만들기’ 활동을 통해 창작의 과정을 직접 종이 위에 시각화 해보았으며, 활동 결과는 또 다른 둥지의 일부분으로 새겨집니다.
       </p>
 
-      <!-- 타임테이블 -->
       <h3>□ 타임테이블</h3>
 
       <div class="timetable">
 
         <p>
-          ♦ <strong>13:00 – 13:15</strong>
-          웹-위치 프로젝트 《누가 내 머리에 둥지를 틀었어?》 및 워크숍 내용 소개
+          ♦ <strong>13:00 – 13:15</strong> 웹-위치 프로젝트 《누가 내 머리에 둥지를 틀었어?》 및 워크숍 내용 소개
         </p>
 
         <p>
-          ♦ <strong>13:15 – 14:10</strong>
-          “작업실과 웹 사이: 작가별 둥지 소개”
+          ♦ <strong>13:15 – 14:10</strong> “작업실과 웹 사이: 작가별 둥지 소개”
         </p>
 
         <p class="timetable-description">
-          - 일곱 명의 작가들이 자신의 둥지(홈페이지)를 소개합니다.
-          작가들이 작업에서 지속적으로 탐구하던 관심사가 어떻게 둥지에
-          표현되었는지, 둥지는 오프라인 환경에서의 창작과 어떤 차이가
-          있었는지 그 경험을 이야기해 봅니다.
+          - 일곱 명의 작가들이 자신의 둥지(홈페이지)를 소개합니다. 작가들이 작업에서 지속적으로 탐구하던 관심사가 어떻게 둥지에 표현되었는지, 둥지는 오프라인 환경에서의 창작과 어떤 차이가 있었는지 그 경험을 이야기해 봅니다.
         </p>
 
         <p>
-          ♦ <strong>14:10 – 14:20</strong>
-          쉬는 시간
+          ♦ <strong>14:10 – 14:20</strong> 쉬는 시간
         </p>
 
         <p>
-          ♦ <strong>14:20 – 14:50</strong>
-          “나만의 둥지 만들기” 워크숍 활동
+          ♦ <strong>14:20 – 14:50</strong> “나만의 둥지 만들기” 워크숍 활동
         </p>
 
         <p class="timetable-description">
-          - 일곱 작가들이 소개한 창작의 과정을 따라, 참여자도 활동지
-          제작을 통해 자신만의 영감의 둥지를 구상해 봅니다.
-          평범한 일상에서 발견한 풍경이나 나도 모르게 휴대폰에
-          저장해 두었던 짤, 머릿속에 남아 있는 소설 속 문구 한 구절도
-          미래의 창작의 재료가 될 수 있습니다. 나의 영감 둥지에
-          담아두고 싶은 일상의 기록들을 찾아보고 서로 공유하는 시간을
-          가집니다.
+          - 일곱 작가들이 소개한 창작의 과정을 따라, 참여자도 활동지 제작을 통해 자신만의 영감의 둥지를 구상해 봅니다. 평범한 일상에서 발견한 풍경이나 나도 모르게 휴대폰에 저장해 두었던 짤, 머릿속에 남아 있는 소설 속 문구 한 구절도 미래의 창작의 재료가 될 수 있습니다. 나의 영감 둥지에 담아두고 싶은 일상의 기록들을 찾아보고 서로 공유하는 시간을 가집니다.
         </p>
 
         <p>
-          ♦ <strong>14:50 – 15:00</strong>
-          워크숍 마무리
+          ♦ <strong>14:50 – 15:00</strong> 워크숍 마무리
         </p>
 
       </div>
-      
-    </section>
+
+    </div>
 
 
     <!-- 04. 오른쪽 이미지 -->
-    <section class="card right">
+    <div class="card right">
 
-      <img src="이미지주소2" alt="이미지 설명">
+      <img src="이미지주소2" alt="워크숍 이미지">
 
-    </section>
+    </div>
 
 
     <!-- 05. 왼쪽 텍스트 -->
-    <section class="card left">
+    <div class="card left">
 
-      <p>
-        3rd TEXT.
-      </p>
+      <p>3rd TEXT.</p>
 
-    </section>
+    </div>
 
-  </main>
+  </div>
 
 </body>
 </html>
