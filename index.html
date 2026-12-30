@@ -151,6 +151,75 @@
       grid-row: 2;
     }
 
+    
+/* 일곱 작가 소개 */
+
+.artist-card {
+  display: flex;
+  flex-direction: column;
+  gap: 45px;
+}
+
+.artist-card h2 {
+  margin-bottom: 0;
+}
+
+.artist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  width: 100%;
+}
+
+.artist-image {
+  display: block;
+  width: 250px;
+  min-width: 250px;
+  height: auto;
+  object-fit: contain;
+}
+
+.artist-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.artist-text h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+/* 모바일 작가 소개 */
+
+@media (max-width: 600px) {
+
+  .artist-card {
+    gap: 35px;
+  }
+
+  .artist-item,
+  .artist-item.reverse {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .artist-text {
+    order: 1;
+    width: 100%;
+  }
+
+  .artist-image {
+    order: 2;
+    width: 100%;
+    min-width: 0;
+    max-width: 250px;
+    height: auto;
+  }
+
+}
+
     /* 모바일 화면 */
 
     @media (max-width: 600px) {
@@ -329,13 +398,120 @@
     </div>
 
 
-    <!-- 05. 왼쪽 텍스트 -->
+    
+<!-- 05. 일곱 작가 소개 -->
 
-    <div class="card left">
+<div class="card left artist-card">
 
-      <p>3rd TEXT.</p>
+  <h2>&lt;둥지 소개&gt;</h2>
 
+  <!-- 01. 길인수 -->
+
+  <div class="artist-item">
+    <img src="/images/nestpiece-01.png"
+         alt="길인수 대표 이미지"
+         class="artist-image">
+
+    <div class="artist-text">
+      <h3>길인수</h3>
+      <p>
+        길인수는 바닥이라는 단어에 걸려드는 주변 상태를 회화, 조각, 드로잉의 매체를 타고 파노라마로 풀어낸다. 웹의 화자인 점성술사는 그녀의 전기로서 이 파노라마를 새롭게 조직한다. 미래를 점치지 못하는 점성술사의 반복되는 점치기는, 숱하게 쓰이는 단어와 마찬가지로 작업에 깊숙이 박혀버린 사념들을 다시 잡아채어 올리는 과정이 헛된 일이 아닐 것이라는 믿음을 세운다. 점성술사의 전기를 기록하기 위해 쌓아가는 일지는 접거나 펼칠 수 있는 전개도처럼 바닥에 눕거나 일어나는 중인 문장이자 변화하는 위치를 넘어다 보는 파노라마이다.
+      </p>
     </div>
+  </div>
+
+  <!-- 02. 김소이 -->
+
+  <div class="artist-item reverse">
+    <div class="artist-text">
+      <h3>김소이</h3>
+      <p>
+        김소이는 종이가 부피를 가지는 방식을 탐구한다. 종이의 표면에 디지털 프린트나 수작업으로 임시적인 표면을 입히고, 공간에 배열하여 평면이 부피를 획득하는 과정을 살핀다. 페이지에는 작업 과정에서 남겨진 부산물들이 무작위로 쌓여 있다. 출력되어 한때 부피를 가졌던 이미지, 작업에 사용되지 않은 것, 앞으로 작업에 사용될 수도 있는 형태와 조각들이다. 물리적인 작업에서 떨어져 나온 조각들은 이곳에서 다른 방식으로 보존된다. <strong>*작업하면서 필연적으로 발생하는 부산물들을 주기적으로 한데 모아 업데이트할 예정이다.</strong>
+      </p>
+    </div>
+
+    <img src="/images/nestpiece-02.png"
+         alt="김소이 대표 이미지"
+         class="artist-image">
+  </div>
+
+  <!-- 03. 안주은 -->
+
+  <div class="artist-item">
+    <img src="/images/nestpiece-03.png"
+         alt="안주은 대표 이미지"
+         class="artist-image">
+
+    <div class="artist-text">
+      <h3>안주은</h3>
+      <p>
+        안주은은 일상에서 시선이 머무는 대상과 장면을 수집한다. 어긋난 자리와 형태, 질감 등 여러 이유로 시선을 붙잡는 순간들은 회화나 콜라주라는 작업이 되기까지 고민과 기준을 거쳐 선별된다. 이번 프로젝트에서는 그 기준을 조금 헐겁게 적용해, 스쳐 간 생각, 밑줄 그은 문장, 찰나의 사진까지 폭넓게 모아 ‘둥지’라는 키워드 아래 펼쳐 놓는다. 유연한 접근 아래 살아난 자료들이 동시에 자리하는 풍경을 통해, 머물렀던 순간에 대한 인상을 공유한다.
+      </p>
+    </div>
+  </div>
+
+  <!-- 04. 윤여진 -->
+
+  <div class="artist-item reverse">
+    <div class="artist-text">
+      <h3>윤여진</h3>
+      <p>
+        윤여진은 사물의 정체성과 역할이 외부의 압력에 의해 고정되는 방식에 의문을 가지며, 그 내부에서 발생 가능한 변모의 가능성에 주목한다. 산업 자재는 생산과 유통, 사용의 효율을 위해 일정한 크기와 형태, 기능을 부여받는다. 이 과정에서 재료가 본래 지닌 방향과 차이는 하나의 효율적인 상태로 정렬된다. 이미 기능이 정해진 재료를 해체하고 연구하는 과정에서 규격에 눌려 재료 내부에 숨겨져 있던 저항을 마주한다. 이를 드러내어 재료를 규격과 기존의 쓰임에서 벗어난 상태로 전환하고, 산업의 논리에 의해 고정된 질서에서 이탈한 상태를 만든다.
+      </p>
+    </div>
+
+    <img src="/images/nestpiece-04.png"
+         alt="윤여진 대표 이미지"
+         class="artist-image">
+  </div>
+
+  <!-- 05. 이한솔 -->
+
+  <div class="artist-item">
+    <img src="/images/nestpiece-05.png"
+         alt="이한솔 대표 이미지"
+         class="artist-image">
+
+    <div class="artist-text">
+      <h3>이한솔</h3>
+      <p>
+        이한솔은 동시에 읽을 수 없는 읽기 행위를 통해 대상이 기억이 되는 과정을 만든다. 이한솔의 페이지에서는 누구나 자리를 차지할 수 있으며, 셋방의 셋방의 셋방처럼 모인 문장들은 서로의 자리를 빌려 이어진다. 피아노 페달을 밟아 음을 이어 놓은 상태라고도 할 수 있다. 자리를 빌려 읽기를 ‘당하거나’, 사선 읽기나 훑어보기 없이 세심한 스크롤로 면면을 읽어볼 수 있다. <strong>*큐알코드에서 문장을 추가할 수 있습니다. 읽혀질 수 있습니다. 오해당할 수 있습니다.</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- 06. 임지원 -->
+
+  <div class="artist-item reverse">
+    <div class="artist-text">
+      <h3>임지원</h3>
+      <p>
+        임지원은 공간의 구성과 요소 간 관계를 탐구하는 입체·설치 작업을 해왔다. 프로그래밍을 공부하면서 웹 역시 하나의 공간으로 바라보게 되었고, 현실의 공간에서 발견되는 규칙과 관계가 웹에서도 다른 형태로 나타날 수 있다는 점에 주목했다. 이번 프로젝트에서는 창(Window)을 공간을 구성하는 요소이자 서로 관계를 맺는 단위로 삼아 새로운 웹 환경을 구축한다. 하나의 창에서 다른 창으로 정보가 전달되거나, 내부에서 발생한 행위가 새로운 창을 만들어내기도 한다. 이를 통해 정보의 교환과 연결에 따라 변화하는 웹 공간의 구성과 작동 방식을 탐구한다.
+      </p>
+    </div>
+
+    <img src="/images/nestpiece-06.png"
+         alt="임지원 대표 이미지"
+         class="artist-image">
+  </div>
+
+  <!-- 07. 조휘경 -->
+
+  <div class="artist-item">
+    <img src="/images/nestpiece-07.png"
+         alt="조휘경 대표 이미지"
+         class="artist-image">
+
+    <div class="artist-text">
+      <h3>조휘경</h3>
+      <p>
+        회화 작가 조휘경은 그림 그릴 때의 움직임을 긁어내기/ 닦아내기/ 녹이기로 분류하여 탐구하는 중이다. 이 세 가지 움직임은 유튜브 라이브 방송을 통해 온라인에서 진행되었고, 해당 퍼포먼스는 영상으로 웹에 기록되었다. 프로젝트 웹페이지에는 퍼포먼스에 관한 작가의 글, 비슷한 관점을 공유하는 다른 회화 작가와의 대화, 사례들이 업로드된다.
+      </p>
+    </div>
+  </div>
+
+</div>
+
 
   </div>
 
