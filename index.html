@@ -30,14 +30,13 @@
       padding-bottom: 60px;
     }
 
-    /* 고정 둥지 배경 */
+    /* 페이지 전체 둥지 배경 */
 
     #nest-background {
-      position: fixed;
+      position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 100%;
       display: block;
       z-index: 0;
       pointer-events: none;
@@ -453,7 +452,7 @@
 
 <body>
 
-  <!-- 고정 둥지 배경 -->
+  <!-- 페이지 전체 둥지 배경 -->
 
   <canvas id="nest-background"></canvas>
 
@@ -725,7 +724,7 @@
   </div>
 
 
-  <!-- 둥지 배경 생성 스크립트 -->
+  <!-- 페이지 전체 둥지 배경 생성 스크립트 -->
 
   <script>
 
@@ -742,28 +741,28 @@
     }
 
     /*
-      둥지의 무작위 형태를 최초 한 번만 생성
-      화면 크기가 바뀌어도 좌표는 유지
+      페이지 전체를 기준으로 둥지 형태 생성
+      새로고침할 때만 새로운 형태 생성
     */
 
     function createNestGeometry() {
 
       const width = window.innerWidth;
-      const height = window.innerHeight;
+      const height = document.documentElement.scrollHeight;
 
       const centerX = width / 2;
       const centerY = height / 2;
 
-      /* 둥지 크기 */
+      /* 페이지 전체 높이에 걸치는 둥지 크기 */
 
-      const sizeVariation = random(0.65, 1.0);
+      const sizeVariation = random(0.75, 1.0);
 
-      const radiusX = Math.min(width * 0.42, height * 0.48) * sizeVariation;
-      const radiusY = Math.min(height * 0.38, width * 0.42) * sizeVariation;
+      const radiusX = width * 0.42 * sizeVariation;
+      const radiusY = height * 0.48 * sizeVariation;
 
       /* 직선 개수 */
 
-      const lineCount = Math.floor(random(18, 34));
+      const lineCount = Math.floor(random(24, 38));
 
       const lines = [];
 
@@ -777,7 +776,7 @@
 
         if (i < lineCount * 0.72) {
 
-          /* 바깥쪽을 둘러싸는 직선 */
+          /* 바깥쪽을 둘러싸는 긴 직선 */
 
           angle = random(0, Math.PI * 2);
 
@@ -793,11 +792,14 @@
 
           lineAngle += random(-0.55, 0.55);
 
-          lineLength = random(0.22, 0.62) * radiusX * random(3, 5);
+          lineLength =
+            random(0.22, 0.62) *
+            Math.max(width, height) *
+            random(0.8, 1.6);
 
         } else {
 
-          /* 중앙을 통과하는 직선 */
+          /* 중앙을 통과하는 긴 직선 */
 
           angle = random(0, Math.PI * 2);
 
@@ -808,7 +810,10 @@
 
           lineAngle = random(0, Math.PI * 2);
 
-          lineLength = random(0.25, 0.75) * radiusX * random(3, 5);
+          lineLength =
+            random(0.25, 0.75) *
+            Math.max(width, height) *
+            random(0.8, 1.6);
 
         }
 
@@ -821,10 +826,10 @@
         const y2 = positionY + Math.sin(lineAngle) * halfLength;
 
         lines.push({
-          x1: x1 - centerX,
-          y1: y1 - centerY,
-          x2: x2 - centerX,
-          y2: y2 - centerY
+          x1,
+          y1,
+          x2,
+          y2
         });
 
       }
@@ -833,19 +838,49 @@
 
     }
 
-    /* 최초 한 번만 둥지 생성 */
+    /*
+      둥지 직선 위의 점 위치까지 최초 한 번만 생성
+      화면 크기 변경 시에도 점 배열은 유지
+    */
 
-    const nestLines = createNestGeometry();
+    function createNestDots(lines) {
+
+      const dots = [];
+
+      lines.forEach((line) => {
+
+        const dx = line.x2 - line.x1;
+        const dy = line.y2 - line.y1;
+
+        const length = Math.sqrt(dx * dx + dy * dy);
+
+        let distance = random(0, 8);
+
+        while (distance < length) {
+
+          const t = distance / length;
+
+          const x = line.x1 + dx * t;
+          const y = line.y1 + dy * t;
+
+          dots.push({ x, y });
+
+          distance += random(8, 24);
+
+        }
+
+      });
+
+      return dots;
+
+    }
 
     /* 둥지 그리기 */
 
-    function drawNest() {
+    function drawNest(dots) {
 
       const width = window.innerWidth;
-      const height = window.innerHeight;
-
-      const centerX = width / 2;
-      const centerY = height / 2;
+      const height = document.documentElement.scrollHeight;
 
       const dpr = window.devicePixelRatio || 1;
 
@@ -859,61 +894,65 @@
 
       ctx.clearRect(0, 0, width, height);
 
-      nestLines.forEach((line) => {
+      ctx.fillStyle = DOT_COLOR;
 
-        const x1 = centerX + line.x1;
-        const y1 = centerY + line.y1;
+      dots.forEach((dot) => {
 
-        const x2 = centerX + line.x2;
-        const y2 = centerY + line.y2;
+        ctx.beginPath();
 
-        const dx = x2 - x1;
-        const dy = y2 - y1;
+        ctx.arc(
+          dot.x,
+          dot.y,
+          DOT_RADIUS,
+          0,
+          Math.PI * 2
+        );
 
-        const length = Math.sqrt(dx * dx + dy * dy);
-
-        /* 직선 위에 불규칙한 간격으로 점 배치 */
-
-        let distance = random(0, 8);
-
-        while (distance < length) {
-
-          const t = distance / length;
-
-          const x = x1 + dx * t;
-          const y = y1 + dy * t;
-
-          ctx.beginPath();
-
-          ctx.arc(
-            x,
-            y,
-            DOT_RADIUS,
-            0,
-            Math.PI * 2
-          );
-
-          ctx.fillStyle = DOT_COLOR;
-          ctx.fill();
-
-          distance += random(8, 24);
-
-        }
+        ctx.fill();
 
       });
 
     }
 
-    /* 최초 실행 */
-
-    drawNest();
-
     /*
-      화면 크기가 바뀌면 기존 둥지를 다시 그림.
-      새로운 직선 형태는 생성하지 않음.
+      페이지의 이미지와 콘텐츠가 모두 로딩된 뒤
+      전체 페이지 높이를 기준으로 둥지 생성
     */
 
-    window.addEventListener("resize", drawNest);
+    let nestDots = [];
+
+    function initializeNest() {
+
+      const nestLines = createNestGeometry();
+
+      nestDots = createNestDots(nestLines);
+
+      drawNest(nestDots);
+
+    }
+
+    if (document.readyState === "complete") {
+
+      initializeNest();
+
+    } else {
+
+      window.addEventListener("load", initializeNest, { once: true });
+
+    }
+
+    /*
+      화면 크기가 바뀌면 기존 점 배열을 다시 그림.
+      새로운 둥지나 점 위치는 생성하지 않음.
+    */
+
+    window.addEventListener("resize", () => {
+
+      if (nestDots.length > 0) {
+        drawNest(nestDots);
+      }
+
+    });
 
   </script>
 
